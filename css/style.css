@@ -99,3 +99,8 @@ h3{font-size:19px;margin-bottom:8px}
 .reveal-on #hero>*{opacity:1;transform:none}
 
 .note a{color:var(--teal)}
+
+/* card polish: Code link pinned to the bottom, single column on small phones */
+.pcard .tags{margin:0 4px 4px}
+.pcard .acts{margin:auto 4px 4px;padding-top:8px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
