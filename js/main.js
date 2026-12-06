@@ -6,15 +6,21 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // 1. Projects bento from data/projects.js. The whole card links to repo (or live link).
-  document.getElementById('project-grid').innerHTML = projects.slice(0, 10).map(function (p) {
-    var href = p.link || p.repo;
+  // 1. Projects from data/projects.js. "client" entries = private work (no link); the rest = GitHub grid.
+  function card(p) {
+    var href = !p.group && (p.link || p.repo);
     var tag = href ? 'a href="' + esc(href) + '" target="_blank" rel="noopener"' : 'div';
     var end = href ? 'a' : 'div';
-    return '<' + tag + ' class="pc"><img src="assets/projects/' + esc(p.image) + '" alt="" loading="lazy">' +
+    var foot = p.group === 'client'
+      ? '<div class="priv"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg>Private client work, code not public</div>'
+      : '<div class="tags">' + esc((p.tags || []).join(' · ')) + '</div>';
+    return '<' + tag + ' class="pc' + (p.group === 'client' ? ' client' : '') + '"><img src="assets/projects/' + esc(p.image) + '" alt="" loading="lazy">' +
       '<div class="body"><h4>' + esc(p.title) + (href ? '<span aria-hidden="true">↗</span>' : '') + '</h4>' +
-      '<p>' + esc(p.description) + '</p><div class="tags">' + esc((p.tags || []).join(' · ')) + '</div></div></' + end + '>';
-  }).join('');
+      '<p>' + esc(p.description) + '</p>' + foot +
+      (p.group === 'client' ? '<div class="tags">' + esc((p.tags || []).join(' · ')) + '</div>' : '') + '</div></' + end + '>';
+  }
+  document.getElementById('client-grid').innerHTML = projects.filter(function (p) { return p.group === 'client'; }).map(card).join('');
+  document.getElementById('project-grid').innerHTML = projects.filter(function (p) { return p.group !== 'client'; }).slice(0, 10).map(card).join('');
 
   // 2. Profile photo with placeholder fallback
   var photo = document.getElementById('profile-photo');

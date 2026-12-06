@@ -1,4 +1,4 @@
-// EDIT THIS FILE. Each entry becomes one card in the projects grid (max 10 shown).
+// EDIT THIS FILE. Each entry becomes one card in the projects grid (`group: "client"` = private client work, shown in its own block with no Code link; other entries are the GitHub grid, max 10).
 // Cover images live in assets/projects/. Replace a cover by dropping a file there and changing `image`
 // (screenshots work best, about 16:10). `link` = live demo, `repo` = code; use "" to hide a button.
 window.SITE_CONFIG = {
@@ -8,6 +8,12 @@ window.SITE_CONFIG = {
 };
 
 window.PROJECTS = [
+  // ---- Private client work (code not public). Shown first, no Code link. ----
+  { group: "client", title: "Retail POS System", description: "A point-of-sale program for retail shops.", tags: ["Point of sale", "Retail"], image: "client-01.svg", link: "", repo: "" },
+  { group: "client", title: "Store E-commerce Website", description: "An e-commerce website for a store.", tags: ["E-commerce", "Website"], image: "client-02.svg", link: "", repo: "" },
+  { group: "client", title: "E-commerce App Admin Dashboard", description: "The admin dashboard of an online-commerce app. I worked on this part of the product.", tags: ["E-commerce", "Admin dashboard"], image: "client-03.svg", link: "", repo: "" },
+  { group: "client", title: "Interactive Video Journey", description: "A project that turns a video into a journey: instead of just watching it, the user moves through it and lives inside it, like a game.", tags: ["Interactive", "Video"], image: "client-04.svg", link: "", repo: "" },
+  // ---- GitHub projects ----
   { title: "Kafka Live Tracker", description: "Learning Apache Kafka by building something real: share your phone's live GPS position and anyone with the link watches it move on a map.", tags: ["TypeScript", "Kafka"], image: "project-01.svg", link: "", repo: "https://github.com/ehabAbdelMawla/kafka-live-tracker" },
   { title: "Email Service", description: "Compose HTML emails, group recipients, send through a message queue and track delivery status per recipient.", tags: ["NestJS", "PostgreSQL", "RabbitMQ"], image: "project-02.svg", link: "", repo: "https://github.com/ehabAbdelMawla/Email-Service" },
   { title: "Auth Module (NestJS + React)", description: "Full-stack authentication with signup, login, protected routes and JWT. Built as a hiring task.", tags: ["NestJS", "React", "JWT"], image: "project-03.svg", link: "", repo: "https://github.com/ehabAbdelMawla/Easygenerator-Fullstack-Task" },

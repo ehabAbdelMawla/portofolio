@@ -123,3 +123,21 @@ h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
 }
 @media (max-width:560px){.bento{grid-template-columns:1fr}.pc:nth-child(1){grid-column:auto}.hero-row{align-items:stretch}.ctas{width:100%}.btn{width:100%;justify-content:center}.fab span{display:none}.fab{padding:15px}.pill.wa{display:none}.sec#contact{padding-bottom:120px}.links span{width:100%}.l3{-webkit-text-stroke-width:1.5px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.sticker,.caret{animation:none}.reveal-on .sec .wrap>*{opacity:1!important;transform:none!important;transition:none!important}.pc,.btn,.cloud li{transition:none}.pc:hover{transform:none}}
+
+/* client work block */
+.grp{font:500 14px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin:0 0 16px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.grp small{font:400 14px var(--sans);color:var(--mute);text-transform:none;letter-spacing:0}.grp small a{color:var(--lime);text-decoration:underline}
+.featured{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:64px}
+.featured .pc img{aspect-ratio:16/8}
+.featured .pc{border-color:#3a4130}
+.featured .pc h4{font-size:clamp(22px,2.4vw,30px)}.featured .pc p{font-size:16px}
+.priv{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;padding:6px 12px;border:1px solid #3a4130;border-radius:99px;font:500 12px var(--mono);color:var(--lime);background:#c5e36b0f}
+.client .tags{margin-top:6px;padding-top:0;color:var(--mute)}
+.client:hover{transform:none;border-color:#3a4130}
+@media (max-width:700px){.featured{grid-template-columns:1fr}.featured .pc img{aspect-ratio:16/10}}
+.featured .pc:nth-child(n){grid-column:auto;grid-row:auto}
+.featured .pc:nth-child(n) img{aspect-ratio:16/8;flex:none;min-height:0;object-position:center}
+.featured .pc:nth-child(n) .body{flex:1}
+.featured .pc:nth-child(n) h4{font-size:clamp(22px,2.4vw,30px)}
+.featured .pc:nth-child(n) p{font-size:16px}
+@media (max-width:700px){.featured .pc:nth-child(n) img{aspect-ratio:16/10}}
