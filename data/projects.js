@@ -4,7 +4,7 @@
 window.SITE_CONFIG = {
   whatsappNumber: "201284113003", // international format, no + or spaces
   // Drop your photo at assets/profile.jpg (square works best). Until then a placeholder shows.
-  profilePhoto: "assets/profile.jpg"
+  profilePhoto: "assets/profile-placeholder.svg", // swap to assets/profile.jpg when his photo is ready
 };
 
 window.PROJECTS = [
