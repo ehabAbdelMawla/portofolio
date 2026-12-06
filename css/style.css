@@ -97,3 +97,5 @@ h3{font-size:19px;margin-bottom:8px}
 .reveal-on .panel.in>*{opacity:1;transform:none}
 .reveal-on .panel.in>*:nth-child(2){transition-delay:.12s}
 .reveal-on #hero>*{opacity:1;transform:none}
+
+.note a{color:var(--teal)}
