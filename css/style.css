@@ -9,13 +9,13 @@ a{color:inherit;text-decoration:none}ul{list-style:none}
 .logo{color:var(--teal);font-weight:700}
 .nav nav a{margin-left:24px}.nav nav a:hover{color:var(--text)}
 .progress{position:fixed;right:0;top:0;width:3px;height:100%;z-index:60;background:#ffffff08}
-#progress-bar{display:block;width:100%;height:0;background:var(--teal)}
+#progress-bar{display:block;width:100%;height:100%;background:var(--teal);transform:scaleY(0);transform-origin:top}
 
 /* sections */
-.panel{position:relative;min-height:100vh;min-height:100svh;padding:110px clamp(20px,5vw,64px) 80px;background:var(--bg);display:flex;align-items:center;transform-origin:50% 0;will-change:transform,filter}
+.panel{position:relative;min-height:100vh;min-height:100svh;padding:110px clamp(20px,5vw,64px) 80px;background:var(--bg);display:flex;align-items:center;}
 .panel:nth-child(even){background:#0d131c}
 .inner{width:100%;max-width:1040px;margin:0 auto}.inner.wide{max-width:1280px}
-.panel+.panel{border-radius:32px 32px 0 0;border-top:1px solid #5eead433;box-shadow:0 -30px 80px #000a}
+.panel+.panel{border-top:1px solid #5eead422}
 .hero{background:radial-gradient(800px 500px at 80% 25%,#12324a 0,transparent 60%),var(--bg)!important;gap:40px;justify-content:space-between;max-width:none}
 .hero .inner{margin:0;max-width:760px}
 
@@ -48,7 +48,7 @@ h3{font-size:19px;margin-bottom:8px}
 
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.pcard:hover{transform:translateY(-4px);border-color:#5eead480}
+.pcard:hover{border-color:#5eead480}
 .pcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block;background:#10161f}
 .pcard h4{font-size:16px;margin:12px 4px 2px}.pcard p{font-size:13px;color:var(--mute);margin:0 4px 8px}
 .pcard .tags{font:12px var(--mono);color:var(--teal);margin:auto 4px 4px}
@@ -71,14 +71,10 @@ h3{font-size:19px;margin-bottom:8px}
  .two,.three{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}
  .btn{width:100%;justify-content:center}.ctas{flex-direction:column}
  .fab span{display:none}.fab{padding:15px}
- .panel+.panel{border-radius:24px 24px 0 0}
+ 
 }
-/* desktop: sections stack as sticky cards (JS adds .is-stack) */
-.is-stack .panel{position:sticky;top:0}
-/* sections taller than the screen cannot stick: let them scroll */
-.is-stack .panel.tall{position:relative}
 /* reduced motion: plain scroll, no effects */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel{transform:none!important;filter:none!important}.is-stack .panel{position:relative}.cursor{animation:none}.btn,.pcard{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-on .panel>*{opacity:1!important;transform:none!important;transition:none!important}.cursor{animation:none}.btn,.pcard{transition:none}}
 
 /* social icons */
 .nav-ico{display:flex;gap:6px;margin-left:18px}.nav{gap:8px}.nav nav{margin-left:auto}
@@ -95,3 +91,9 @@ h3{font-size:19px;margin-bottom:8px}
 @media (max-width:900px){.about-row{grid-template-columns:1fr}.photo{width:160px;height:160px;border-radius:20px}.nav-ico{margin-left:10px}}
 @media (max-width:760px){.nav nav{display:none}.nav-ico{margin-left:auto}}
 @media (max-width:760px){#contact{padding-bottom:130px}.links span{width:100%}}
+
+/* reveals: opacity + translate only (GPU friendly), once per section */
+.reveal-on .panel>*{opacity:0;transform:translateY(28px);transition:opacity .45s ease,transform .45s ease}
+.reveal-on .panel.in>*{opacity:1;transform:none}
+.reveal-on .panel.in>*:nth-child(2){transition-delay:.12s}
+.reveal-on #hero>*{opacity:1;transform:none}

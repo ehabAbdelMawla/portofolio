@@ -26,58 +26,30 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  // 3. Scroll-driven transitions
-  var stack = document.getElementById('stack');
-  var panels = Array.prototype.slice.call(stack.querySelectorAll('.panel'));
-  var bar = document.getElementById('progress-bar');
+  // 3. Light section reveals. Native scrolling only: no scroll listeners doing layout work.
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var ticking = false;
+  var panels = document.querySelectorAll('.panel');
+  var bar = document.getElementById('progress-bar');
 
-  function mode() {
-    // Sticky stacking only when each section fits on screen. Otherwise sections scroll normally
-    // and just rise/fade in (works on small touch screens).
-    var vh = window.innerHeight;
-    var stacked = !reduce.matches;
-    panels.forEach(function (p) { p.classList.remove('tall'); });
-    stack.classList.toggle('is-stack', stacked);
-    if (stacked) panels.forEach(function (p) { if (p.scrollHeight > vh + 2) p.classList.add('tall'); });
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    document.documentElement.classList.add('reveal-on');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    panels.forEach(function (p) { io.observe(p); });
   }
 
+  // Progress bar: one cheap transform per animation frame.
+  var ticking = false;
   function update() {
     ticking = false;
-    var vh = window.innerHeight, y = window.scrollY;
-    var max = document.documentElement.scrollHeight - vh;
-    bar.style.height = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
-    if (reduce.matches) return;
-    panels.forEach(function (p, i) {
-      var next = panels[i + 1];
-      var sticky = stack.classList.contains('is-stack') && !p.classList.contains('tall');
-      if (sticky && next) {
-        // progress 0..1 while the next section slides over this one
-        var t = 1 - Math.max(0, Math.min(1, next.getBoundingClientRect().top / vh));
-        p.style.transform = 'scale(' + (1 - 0.1 * t) + ')';
-        p.style.filter = 'brightness(' + (1 - 0.55 * t) + ')';
-      } else {
-        p.style.transform = ''; p.style.filter = '';
-      }
-      // rise-in for sections that scroll normally (also the mobile path)
-      var r = p.getBoundingClientRect();
-      if (!sticky && i > 0) {
-        var e = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.5)));
-        p.firstElementChild.style.opacity = 0.25 + 0.75 * e;
-        p.firstElementChild.style.transform = 'translateY(' + (1 - e) * 36 + 'px)';
-      } else if (i > 0) {
-        p.firstElementChild.style.opacity = ''; p.firstElementChild.style.transform = '';
-      }
-    });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleY(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
   }
-
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  function relayout() { mode(); update(); }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', relayout);
-  if (reduce.addEventListener) reduce.addEventListener('change', relayout);
-  window.addEventListener('load', relayout);
-  relayout();
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();
