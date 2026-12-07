@@ -1,4 +1,5 @@
-// Portfolio behaviour: project cards, WhatsApp links, photo fallback, section reveals, progress bar.
+// Portfolio behaviour: project cards, WhatsApp links, photo fallback,
+// scroll reveals, current nav link, reading progress.
 (function () {
   var cfg = window.SITE_CONFIG || {};
   var projects = window.PROJECTS || [];
@@ -37,26 +38,53 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  // 4. Section reveals
-  var sections = document.querySelectorAll('.sec');
+  // 4. Section reveals + current nav link, from scroll position in one rAF pass.
+  // Position based, so a section can never stay hidden if the observer misses it.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var byId = {};
+  navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var bar = document.getElementById('progress-bar');
+  var last = 0, barQueued = false;
+
+  function pass() {
+    var vh = window.innerHeight;
+    var active = null;
+    for (var i = 0; i < sections.length; i++) {
+      var s = sections[i], r = s.getBoundingClientRect();
+      if (!s.classList.contains('in') && r.top < vh * 0.94 && r.bottom > 0) s.classList.add('in');
+      if (r.top <= vh * 0.45 && r.bottom > vh * 0.45) active = s.id;
+    }
+    if (navLinks.length) navLinks.forEach(function (a) { a.classList.toggle('active', a === byId[active]); });
+  }
+
+  function paintBar() {
+    barQueued = false;
+    if (!bar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  }
+
+  function onScroll() {
+    var now = Date.now();
+    if (now - last > 90) { last = now; pass(); }
+    if (!barQueued) { barQueued = true; requestAnimationFrame(paintBar); }
+  }
+
+  if (!reduce) document.documentElement.classList.add('reveal-on');
+
+  // IntersectionObserver is the primary trigger; the scroll pass is the safety net.
   if ('IntersectionObserver' in window && !reduce) {
-    document.documentElement.classList.add('reveal-on');
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  // 5. Reading progress
-  var bar = document.getElementById('progress-bar'), ticking = false;
-  function update() {
-    ticking = false;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  pass();
+  paintBar();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { pass(); onScroll(); });
+  window.addEventListener('load', function () { pass(); onScroll(); });
+  setTimeout(pass, 400);
 })();

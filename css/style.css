@@ -191,3 +191,136 @@ h1 em{font-style:italic;font-weight:700;color:var(--amber)}
   .pc,.btn,.skill-card,.giant span{transition:none}
   .pc:hover{transform:none}
 }
+
+/* ============================================================
+   Motion layer. Transitions, CSS animation and one observer.
+   Nothing here moves layout. Reduced motion keeps colour only.
+   ============================================================ */
+
+/* --- hero: load sequence --- */
+@media (prefers-reduced-motion:no-preference){
+  .h-eyebrow{animation:rvIn .7s cubic-bezier(.2,.7,.2,1) .04s both}
+  h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+  h1 .ln>span{display:inline-block;animation:lineUp 1.05s cubic-bezier(.16,.84,.24,1) both}
+  h1 .ln:nth-child(1)>span{animation-delay:.1s}
+  h1 .ln:nth-child(2)>span{animation-delay:.22s}
+  .hero h1 em{opacity:0;animation:emIn .8s ease .56s both}
+  .hero .rule{transform:scaleX(0);transform-origin:left;animation:ruleIn 1.1s cubic-bezier(.2,.7,.2,1) .48s both}
+  .hero .lead{animation:rvIn .8s cubic-bezier(.2,.7,.2,1) .6s both}
+  .hero .btns{animation:rvIn .8s cubic-bezier(.2,.7,.2,1) .7s both}
+  .seal{animation:sealSpin 84s linear infinite}
+  .seal:hover{animation-play-state:paused}
+}
+@keyframes rvIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes emIn{from{opacity:0}to{opacity:1}}
+@keyframes ruleIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sealSpin{from{transform:rotate(-11deg)}to{transform:rotate(349deg)}}
+@keyframes lockPulse{0%,100%{border-color:var(--line2)}50%{border-color:#ff7a45a6}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* --- scroll reveals --- */
+.reveal-on .sec .fade{opacity:0}
+.reveal-on .sec.in .fade{animation:rvIn .8s cubic-bezier(.2,.7,.2,1) .3s both}
+.reveal-on .sec .head.fade{opacity:1}
+.reveal-on .sec.in .head.fade{animation:none}
+
+.head{position:relative;border-bottom:0}
+.head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(1);transform-origin:left}
+.reveal-on .head:after{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .sec.in .head:after{transform:scaleX(1);transition-delay:.16s}
+
+.reveal-on .sec .head>*{opacity:0;translate:0 14px;transition:opacity .75s ease,translate .75s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .sec.in .head>*{opacity:1;translate:0 0}
+.reveal-on .sec.in .head .eyebrow{transition-delay:.02s}
+.reveal-on .sec.in .head h2{transition-delay:.1s}
+.reveal-on .sec.in .head .note{transition-delay:.2s}
+
+.reveal-on .sec .pc,.reveal-on .sec .skill-card{opacity:0}
+.reveal-on .sec.in .pc,.reveal-on .sec.in .skill-card{animation:rvIn .65s cubic-bezier(.2,.7,.2,1) both}
+.reveal-on .sec.in .featured>*:nth-child(1),.reveal-on .sec.in .bento>*:nth-child(1),.reveal-on .sec.in .skill-groups>*:nth-child(1){animation-delay:.36s}
+.reveal-on .sec.in .featured>*:nth-child(2),.reveal-on .sec.in .bento>*:nth-child(2),.reveal-on .sec.in .skill-groups>*:nth-child(2){animation-delay:.42s}
+.reveal-on .sec.in .featured>*:nth-child(3),.reveal-on .sec.in .bento>*:nth-child(3),.reveal-on .sec.in .skill-groups>*:nth-child(3){animation-delay:.48s}
+.reveal-on .sec.in .featured>*:nth-child(4),.reveal-on .sec.in .bento>*:nth-child(4),.reveal-on .sec.in .skill-groups>*:nth-child(4){animation-delay:.54s}
+.reveal-on .sec.in .bento>*:nth-child(5),.reveal-on .sec.in .skill-groups>*:nth-child(5){animation-delay:.6s}
+.reveal-on .sec.in .bento>*:nth-child(n+6){animation-delay:.66s}
+
+/* --- experience rows --- */
+.rows>li{position:relative;border-top:0;transition:translate .28s cubic-bezier(.2,.7,.2,1)}
+.rows>li:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleX(1);transform-origin:left}
+.rows>li:first-child:before{display:none}
+.reveal-on .rows>li:before{transform:scaleX(0);transition:transform .95s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .sec.in .rows>li:before{transform:scaleX(1)}
+.reveal-on .sec.in .rows>li:nth-child(1):before{transition-delay:.3s}
+.reveal-on .sec.in .rows>li:nth-child(2):before{transition-delay:.37s}
+.reveal-on .sec.in .rows>li:nth-child(3):before{transition-delay:.44s}
+.reveal-on .sec.in .rows>li:nth-child(4):before{transition-delay:.51s}
+.reveal-on .sec.in .rows>li:nth-child(5):before{transition-delay:.58s}
+.rows>li:hover{translate:4px 0}
+.when{transition:color .25s}
+.rows>li:hover .when{color:var(--amber)}
+
+/* --- skill cards --- */
+.skill-card{transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.skill-card:hover{transform:translateY(-3px);box-shadow:0 18px 44px #0000005c}
+.skill-card:before{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.skill-card:hover:before{width:100%}
+.chip{transition:transform .24s ease,box-shadow .24s ease,background-color .22s,color .22s,border-color .22s}
+.skill-card:hover .chip.core{transform:translateY(-2px);box-shadow:0 6px 18px #ff7a4547}
+
+/* --- project cards --- */
+.pc{overflow:hidden}
+.pc img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover img,.pc:focus-visible img{transform:scale(1.03)}
+.pc h4 span{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.pc:hover h4 span{transform:translate(3px,-3px)}
+.pc .priv{transition:border-color .3s}
+.pc:hover .priv{animation:lockPulse 1.9s ease-in-out infinite}
+
+/* --- nav --- */
+.nav-links a{position:relative;transition:color .22s}
+.nav-links a:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav-links a:hover:after,.nav-links a.active:after{transform:scaleX(1)}
+.nav-links a.active{color:var(--amber)}
+
+/* --- buttons --- */
+.btn span{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.btn:hover span{transform:translateX(4px)}
+.btn.solid:hover{box-shadow:0 10px 30px #ff7a4540,0 0 0 1px #ff7a4566}
+.btn-top{transition:box-shadow .28s,background-color .22s,color .22s}
+.btn-top:hover{box-shadow:0 8px 26px #ff7a4547}
+.giant .ga{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.giant:hover .ga{transform:translate(5px,-5px)}
+
+/* --- contact centrepiece --- */
+.giant{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2.4vw,40px);font-size:clamp(36px,6.1vw,92px);flex-wrap:nowrap}
+.giant .gt{display:block;min-width:0}
+.giant .ga{font-size:.46em;color:var(--amber);flex:none;line-height:1}
+.giant span{font-size:inherit}
+
+/* --- ticker strip --- */
+.ticker{position:relative;overflow:hidden;background:var(--amber);color:#170C06;border-top:1px solid #ff9166}
+.ticker-track{display:flex;width:max-content;animation:tick 52s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:block;padding:12px 0;font:600 10.5px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
+
+/* --- reduced motion: colour changes only --- */
+@media (prefers-reduced-motion:reduce){
+  .h-eyebrow,h1 .ln>span,.hero h1 em,.hero .rule,.hero .lead,.hero .btns,.seal,
+  .reveal-on .sec.in .fade,.reveal-on .sec.in .pc,.reveal-on .sec.in .skill-card{animation:none!important}
+  h1 .ln>span{transform:none!important}
+  .hero h1 em,.reveal-on .sec .fade,.reveal-on .sec .pc,.reveal-on .sec .skill-card{opacity:1!important}
+  .reveal-on .sec .head>*{opacity:1!important;translate:none!important}
+  .hero .rule{transform:none!important}
+  .reveal-on .head:after,.reveal-on .rows>li:before{transform:scaleX(1)!important;transition:none!important}
+  .rows>li:hover{translate:none}
+  .skill-card:hover,.pc:hover{transform:none}
+  .skill-card:hover .chip.core{transform:none;box-shadow:none}
+  .pc:hover img{transform:none}
+  .ticker-track{animation:none}
+  .ticker-track span+span{display:none}
+}
+
+/* contact centrepiece keeps its resting colour; amber on hover */
+.giant .gt{color:var(--ink);transition:color .25s}
+.giant:hover .gt,.giant:focus-visible .gt{color:var(--amber)}
