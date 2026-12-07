@@ -143,3 +143,7 @@ h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
 @media (max-width:700px){.featured .pc:nth-child(n) img{aspect-ratio:16/10}}
 
 .featured{margin-bottom:14px}
+
+/* mobile hero fixes: badge in flow, compact buttons */
+@media (max-width:820px){.sticker{position:static;width:92px;height:92px;font-size:12px;margin:28px 0 0;animation:none;transform:rotate(-8deg)}}
+@media (max-width:560px){.ctas{width:auto;gap:10px}.btn{width:auto;align-self:flex-start;padding:11px 20px;font-size:15px;gap:8px}.hero-row{align-items:flex-start;gap:20px}}
