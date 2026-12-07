@@ -95,6 +95,7 @@ h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
 .bullets{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-width:66ch}
 .bullets li{position:relative;padding-left:18px;color:var(--mute);font-size:15.5px;line-height:1.5}
 .bullets li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--lime);opacity:.75}
+.tag{display:inline-block;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--lime);border:1px solid #c5e36b73;border-radius:99px;padding:4px 8px;margin:0 3px 0 1px;vertical-align:1px;white-space:nowrap}
 .edu .role{color:var(--ink)}
 
 /* projects bento */
