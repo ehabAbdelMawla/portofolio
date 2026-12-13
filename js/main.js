@@ -159,7 +159,17 @@
     h.appendChild(inner);
   });
 
-  // 8. Stat numbers count up once, when the band scrolls into view.
+  // 8. The marquee only animates while it is on screen.
+  (function () {
+    var strip = document.querySelector('.marquee');
+    var track = document.querySelector('.mq-track');
+    if (!strip || !track || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { track.classList.toggle('paused', !e.isIntersecting); });
+    }, { rootMargin: '160px' }).observe(strip);
+  })();
+
+  // 9. Stat numbers count up once, when the band scrolls into view.
   function countUp(root) {
     var nums = root.querySelectorAll('[data-count]');
     Array.prototype.forEach.call(nums, function (el) {
@@ -179,7 +189,7 @@
     });
   }
 
-  // 9. A soft glow that trails the pointer across the hero. Fine pointers only.
+  // 10. A soft glow that trails the pointer across the hero. Fine pointers only.
   var glow = document.querySelector('.hero-glow');
   if (glow && finePointer && !reduce) {
     var gx = 0, gy = 0, gQueued = false, gOn = false;
@@ -198,7 +208,7 @@
     hero.addEventListener('pointerleave', function () { gOn = false; glow.style.opacity = '0'; });
   }
 
-  // 10. The primary CTA leans a few pixels towards the pointer.
+  // 11. The primary CTA leans a few pixels towards the pointer.
   if (finePointer && !reduce) {
     document.querySelectorAll('.btn.solid').forEach(function (b) {
       var raf = 0;
