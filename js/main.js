@@ -1,9 +1,11 @@
 // Portfolio behaviour: project cards, WhatsApp links, photo fallback,
-// scroll reveals, current nav link, reading progress.
+// staggered scroll reveals, sliding nav marker, hero parallax, pointer tilt
+// on project cards, reading progress.
 (function () {
   var cfg = window.SITE_CONFIG || {};
   var projects = window.PROJECTS || [];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -38,14 +40,39 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  // 4. Section reveals + current nav link, from scroll position in one rAF pass.
+  // 4. Reveal order. Each child of a group gets its index in --i, so the CSS
+  // can stagger the entrance without a rule per item.
+  ['.wrap > .fade', '.wrap.wide > .fade', '.featured', '.bento', '.skill-groups',
+   '.rows', '.duo', '.bullets', '.chips', '.links'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (child, i) {
+        child.style.setProperty('--i', String(i));
+      });
+    });
+  });
+
+  // 5. Section reveals + current nav link, from scroll position in one rAF pass.
   // Position based, so a section can never stay hidden if the observer misses it.
   var sections = Array.prototype.slice.call(document.querySelectorAll('.sec'));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var nav = document.querySelector('.nav');
+  var indicator = document.querySelector('.nav-ind');
   var byId = {};
   navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
   var bar = document.getElementById('progress-bar');
-  var last = 0, barQueued = false;
+  var hero = document.getElementById('hero');
+  var heroMain = document.querySelector('.hero-main');
+  var last = 0, frameQueued = false;
+
+  function moveIndicator() {
+    if (!indicator) return;
+    var active = null;
+    navLinks.forEach(function (a) { if (a.classList.contains('active')) active = a; });
+    if (!active) { indicator.style.opacity = '0'; return; }
+    indicator.style.opacity = '1';
+    indicator.style.width = active.offsetWidth + 'px';
+    indicator.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  }
 
   function pass() {
     var vh = window.innerHeight;
@@ -56,19 +83,36 @@
       if (r.top <= vh * 0.45 && r.bottom > vh * 0.45) active = s.id;
     }
     if (navLinks.length) navLinks.forEach(function (a) { a.classList.toggle('active', a === byId[active]); });
+    moveIndicator();
   }
 
   function paintBar() {
-    barQueued = false;
     if (!bar) return;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
   }
 
+  // Hero drifts up a little and dims as it leaves. Transform and opacity only.
+  function paintHero() {
+    if (reduce || !hero || !heroMain) return;
+    var y = window.scrollY || 0;
+    var h = hero.offsetHeight || 1;
+    var p = Math.min(1, Math.max(0, y / (h * 0.85)));
+    heroMain.style.transform = 'translate3d(0,' + (-26 * p).toFixed(1) + 'px,0)';
+    heroMain.style.opacity = p > 0.01 ? (1 - p * 0.35).toFixed(3) : '';
+  }
+
+  function paintNav() {
+    if (nav) nav.classList.toggle('scrolled', (window.scrollY || 0) > 8);
+  }
+
   function onScroll() {
     var now = Date.now();
     if (now - last > 90) { last = now; pass(); }
-    if (!barQueued) { barQueued = true; requestAnimationFrame(paintBar); }
+    if (!frameQueued) {
+      frameQueued = true;
+      requestAnimationFrame(function () { frameQueued = false; paintBar(); paintHero(); paintNav(); });
+    }
   }
 
   if (!reduce) document.documentElement.classList.add('reveal-on');
@@ -81,8 +125,33 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
+  // 6. Project cards lean towards the pointer, and the sheen follows it.
+  if (finePointer && !reduce) {
+    document.querySelectorAll('.pc').forEach(function (el) {
+      var raf = 0, rx = 0, ry = 0;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        rx = (0.5 - py) * 5; ry = (px - 0.5) * 5;
+        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0;
+          el.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        el.style.transform = '';
+      });
+    });
+  }
+
   pass();
   paintBar();
+  paintNav();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { pass(); onScroll(); });
   window.addEventListener('load', function () { pass(); onScroll(); });

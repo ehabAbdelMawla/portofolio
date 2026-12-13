@@ -324,3 +324,108 @@ h1 em{font-style:italic;font-weight:700;color:var(--amber)}
 /* contact centrepiece keeps its resting colour; amber on hover */
 .giant .gt{color:var(--ink);transition:color .25s}
 .giant:hover .gt,.giant:focus-visible .gt{color:var(--amber)}
+
+/* ============================================================
+   Motion pass 2. Ambient hero light, finer stagger, deeper
+   hover response, sliding nav indicator.
+   Transforms, opacity and background-position only: no layout
+   shift. Everything here switches off under reduced motion.
+   ============================================================ */
+
+/* --- in-page anchors land below the fixed nav --- */
+.sec,#hero{scroll-margin-top:68px}
+@media (max-width:560px){.sec,#hero{scroll-margin-top:62px}}
+
+/* --- hero: two soft lights drifting behind the text --- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+.hero:before{inset:-34% -6% -16% -32%;background:radial-gradient(closest-side at 50% 50%,#ff7a451f,#ff7a4500 60%)}
+.hero:after{inset:-22% -38% -32% 26%;background:radial-gradient(closest-side at 50% 50%,#ff7a4510,#ff7a4500 64%)}
+@media (prefers-reduced-motion:no-preference){
+  .hero:before{animation:glowA 24s ease-in-out infinite alternate}
+  .hero:after{animation:glowB 33s ease-in-out infinite alternate}
+}
+@keyframes glowA{from{transform:translate3d(-3%,2%,0) scale(1)}to{transform:translate3d(7%,-5%,0) scale(1.14)}}
+@keyframes glowB{from{transform:translate3d(4%,-3%,0) scale(1.08)}to{transform:translate3d(-7%,6%,0) scale(.94)}}
+
+/* --- hero scroll cue --- */
+.cue{position:absolute;left:var(--pad);bottom:clamp(22px,4vw,42px);width:1px;height:54px;background:#ffffff21;pointer-events:none}
+.cue i{position:absolute;left:-1px;top:0;width:3px;height:15px;background:var(--amber);opacity:0}
+@media (prefers-reduced-motion:no-preference){.cue i{animation:cueRun 2.8s cubic-bezier(.55,.05,.45,.95) 1.6s infinite}}
+@keyframes cueRun{0%{transform:translateY(-15px);opacity:0}18%{opacity:1}76%{opacity:1}100%{transform:translateY(54px);opacity:0}}
+
+/* --- the hero eyebrow mark breathes --- */
+@media (prefers-reduced-motion:no-preference){.h-eyebrow .sq{animation:sqBreathe 3.8s ease-in-out infinite}}
+@keyframes sqBreathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.16);opacity:.62}}
+
+/* --- reveal order comes from --i, set per group in main.js --- */
+.reveal-on .sec.in .fade{animation-delay:calc(.3s + var(--i,0) * 70ms)}
+.reveal-on .sec .bullets li,
+.reveal-on .sec .chips li,
+.reveal-on .sec .links li,
+.reveal-on .sec .duo .tile{opacity:0;translate:0 10px}
+.reveal-on .sec.in .bullets li,
+.reveal-on .sec.in .chips li,
+.reveal-on .sec.in .links li,
+.reveal-on .sec.in .duo .tile{animation:rvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.34s + var(--i,0) * 34ms)}
+
+/* --- nav: the active marker slides between sections --- */
+.nav-links{position:relative}
+.nav-ind{position:absolute;left:0;bottom:-7px;height:1px;width:0;background:var(--amber);opacity:0;transform:translateX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.nav-links a.active:after{transform:scaleX(0)}
+.nav-links a:not(.active):hover:after{transform:scaleX(1)}
+.nav{transition:box-shadow .35s ease,background-color .35s ease}
+.nav.scrolled{background:#0b0d14f2;box-shadow:0 12px 34px #00000059}
+
+/* --- text links: underline that grows from the left --- */
+.links a,.note a,.foot-links a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .42s cubic-bezier(.2,.7,.2,1),color .25s}
+.links a{justify-self:start;max-width:100%}
+.links a:hover,.note a:hover,.foot-links a:hover,
+.links a:focus-visible,.note a:focus-visible,.foot-links a:focus-visible{background-size:100% 1px}
+
+/* --- project cards: pointer tilt and a warm sheen under the cursor --- */
+.pc{position:relative}
+.pc .body{position:relative;z-index:1}
+.pc:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#ff7a4526,#ff7a4500 72%)}
+.pc:hover:after,.pc:focus-visible:after{opacity:1}
+.pc:hover,.pc:focus-visible{box-shadow:0 26px 60px #0000006b}
+
+/* --- buttons: the solid one lifts a little under the pointer --- */
+.btn.solid:hover{transform:translateY(-1px)}
+.btn.solid{transition:background-color .22s,box-shadow .28s,transform .3s cubic-bezier(.2,.7,.2,1)}
+
+/* --- skill cards: the chips light up in sequence --- */
+.skill-card:hover .chip{border-color:#454b58;color:#d9d3ca;transition-delay:calc(var(--i,0) * 16ms)}
+.skill-card:hover .chip.core{transition-delay:calc(var(--i,0) * 16ms)}
+
+/* --- experience rows: the bullets step in on hover --- */
+.bullets{transition:translate .38s cubic-bezier(.2,.7,.2,1)}
+.rows>li:hover .bullets{translate:2px 0}
+
+/* --- about photo: the print and its frame part on hover --- */
+.photo img{transition:translate .45s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+.photo:after{transition:top .45s cubic-bezier(.2,.7,.2,1),left .45s cubic-bezier(.2,.7,.2,1),right .45s cubic-bezier(.2,.7,.2,1),bottom .45s cubic-bezier(.2,.7,.2,1)}
+.photo:hover img{translate:-4px -4px;filter:grayscale(0) contrast(1.05)}
+.photo:hover:after{top:18px;left:18px;right:-18px;bottom:-18px}
+@media (max-width:900px){
+  .photo:hover img{translate:none}
+  .photo:hover:after{top:10px;left:10px;right:-10px;bottom:-10px}
+}
+
+/* --- reading progress: a little light on the edge --- */
+#progress-bar{box-shadow:0 0 14px #ff7a4599}
+
+/* --- hero cue is decorative; drop it on small screens --- */
+@media (max-width:900px){.cue{display:none}}
+
+/* --- reduced motion: keep colour and contrast, drop the movement --- */
+@media (prefers-reduced-motion:reduce){
+  .hero:before,.hero:after,.cue i,.h-eyebrow .sq{animation:none!important}
+  .reveal-on .sec .bullets li,.reveal-on .sec .chips li,
+  .reveal-on .sec .links li,.reveal-on .sec .duo .tile{opacity:1!important;translate:none!important;animation:none!important}
+  .nav-ind,.links a,.note a,.foot-links a,.pc:after,
+  .photo img,.photo:after,.bullets,.chip,.nav{transition:none!important}
+  .pc:hover,.pc:focus-visible,.btn.solid:hover{transform:none}
+  .photo:hover img{translate:none}
+  .rows>li:hover .bullets{translate:none}
+}
