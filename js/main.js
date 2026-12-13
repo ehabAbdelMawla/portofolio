@@ -1,6 +1,7 @@
 // Portfolio behaviour: project cards, WhatsApp links, photo fallback,
 // staggered scroll reveals, sliding nav marker, hero parallax, pointer tilt
-// on project cards, reading progress.
+// on project cards, reading progress, plus the pointer glow, magnetic CTA,
+// heading mask reveals, stat counters and tech marquee.
 (function () {
   var cfg = window.SITE_CONFIG || {};
   var projects = window.PROJECTS || [];
@@ -79,7 +80,7 @@
     var active = null;
     for (var i = 0; i < sections.length; i++) {
       var s = sections[i], r = s.getBoundingClientRect();
-      if (!s.classList.contains('in') && r.top < vh * 0.94 && r.bottom > 0) s.classList.add('in');
+      if (!s.classList.contains('in') && r.top < vh * 0.94 && r.bottom > 0) { s.classList.add('in'); countUp(s); }
       if (r.top <= vh * 0.45 && r.bottom > vh * 0.45) active = s.id;
     }
     if (navLinks.length) navLinks.forEach(function (a) { a.classList.toggle('active', a === byId[active]); });
@@ -145,6 +146,77 @@
       el.addEventListener('pointerleave', function () {
         if (raf) { cancelAnimationFrame(raf); raf = 0; }
         el.style.transform = '';
+      });
+    });
+  }
+
+  // 7. Section headings rise out of a mask instead of fading.
+  document.querySelectorAll('.head h2').forEach(function (h) {
+    if (h.querySelector('.h-in')) return;
+    var inner = document.createElement('span');
+    inner.className = 'h-in';
+    while (h.firstChild) inner.appendChild(h.firstChild);
+    h.appendChild(inner);
+  });
+
+  // 8. Stat numbers count up once, when the band scrolls into view.
+  function countUp(root) {
+    var nums = root.querySelectorAll('[data-count]');
+    Array.prototype.forEach.call(nums, function (el) {
+      if (el.getAttribute('data-done')) return;
+      el.setAttribute('data-done', '1');
+      var to = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (reduce) { el.textContent = to + suffix; return; }
+      var start = 0, dur = 1150;
+      requestAnimationFrame(function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }
+
+  // 9. A soft glow that trails the pointer across the hero. Fine pointers only.
+  var glow = document.querySelector('.hero-glow');
+  if (glow && finePointer && !reduce) {
+    var gx = 0, gy = 0, gQueued = false, gOn = false;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      gx = e.clientX - r.left;
+      gy = e.clientY - r.top;
+      if (!gOn) { gOn = true; glow.style.opacity = '1'; }
+      if (gQueued) return;
+      gQueued = true;
+      requestAnimationFrame(function () {
+        gQueued = false;
+        glow.style.transform = 'translate3d(' + gx.toFixed(0) + 'px,' + gy.toFixed(0) + 'px,0)';
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { gOn = false; glow.style.opacity = '0'; });
+  }
+
+  // 10. The primary CTA leans a few pixels towards the pointer.
+  if (finePointer && !reduce) {
+    document.querySelectorAll('.btn.solid').forEach(function (b) {
+      var raf = 0;
+      b.classList.add('magnet');
+      b.addEventListener('pointermove', function (e) {
+        if (raf) return;
+        var r = b.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          b.style.transform = 'translate3d(' + (dx * 12).toFixed(1) + 'px,' + (dy * 9).toFixed(1) + 'px,0)';
+        });
+      });
+      b.addEventListener('pointerleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        b.style.transform = '';
       });
     });
   }
