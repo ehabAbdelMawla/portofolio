@@ -43,7 +43,7 @@
   // 4. Reveal order. Each child of a group gets its index in --i, so the CSS
   // can stagger the entrance without a rule per item.
   ['.wrap > .fade', '.wrap.wide > .fade', '.featured', '.bento', '.skill-groups',
-   '.rows', '.duo', '.bullets', '.chips', '.links'].forEach(function (sel) {
+   '.exp-grid', '.about-grid', '.bullets', '.chips', '.links'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
         child.style.setProperty('--i', String(i));
@@ -98,7 +98,7 @@
     var y = window.scrollY || 0;
     var h = hero.offsetHeight || 1;
     var p = Math.min(1, Math.max(0, y / (h * 0.85)));
-    heroMain.style.transform = 'translate3d(0,' + (-26 * p).toFixed(1) + 'px,0)';
+    heroMain.style.transform = 'translate3d(0,' + (-20 * p).toFixed(1) + 'px,0)';
     heroMain.style.opacity = p > 0.01 ? (1 - p * 0.35).toFixed(3) : '';
   }
 
@@ -134,7 +134,7 @@
         if (!r.width || !r.height) return;
         var px = (e.clientX - r.left) / r.width;
         var py = (e.clientY - r.top) / r.height;
-        rx = (0.5 - py) * 5; ry = (px - 0.5) * 5;
+        rx = (0.5 - py) * 3; ry = (px - 0.5) * 3;
         el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
         el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
         if (!raf) raf = requestAnimationFrame(function () {

@@ -18,33 +18,36 @@
 <meta name="twitter:title" content="Ehab Abdel Mawla | Full-stack developer">
 <meta name="twitter:description" content="Full-stack developer in Alexandria, Egypt. Node.js, NestJS, TypeScript, Angular, React.">
 <meta name="twitter:image" content="https://ehababdelmawla.github.io/portofolio/og-image.jpg">
-<meta name="theme-color" content="#0B0D14">
+<meta name="theme-color" content="#07080B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>if("IntersectionObserver" in window&&(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.className+=" reveal-on";}</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 
-<header class="nav">
-  <a class="brand" href="#hero">Ehab<i>.</i></a>
+<header class="nav" id="nav">
+  <a class="brand" href="#hero">Ehab<span class="dot">.</span></a>
   <nav class="nav-links" aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Work</a><a href="#contact">Contact</a><span class="nav-ind" aria-hidden="true"></span></nav>
   <div class="nav-r">
     <a class="soc" href="https://linkedin.com/in/ehab-abdelmawla" target="_blank" rel="noopener">LinkedIn</a>
     <a class="soc" href="https://github.com/ehabAbdelMawla" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn-top wa" data-wa="Hi Ehab, I'd like to request a service." href="#contact">WhatsApp</a>
+    <a class="btn-nav wa" data-wa="Hi Ehab, I'd like to request a service." href="#contact">WhatsApp</a>
   </div>
 </header>
 <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
 
 <main>
 <section id="hero" class="hero">
+  <div class="grid-lines" aria-hidden="true"></div>
   <div class="hero-main">
-    <p class="eyebrow h-eyebrow"><span class="sq"></span>Full-stack developer · Alexandria, Egypt</p>
+    <div class="hero-top">
+      <p class="eyebrow h-eyebrow"><span class="pulse" aria-hidden="true"></span>Full-stack developer · Alexandria, Egypt</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to work &amp; freelance</p>
+    </div>
     <h1><span class="ln"><span>I build <em>backends</em></span></span><span class="ln"><span>that hold up.</span></span></h1>
-    <div class="rule"></div>
     <div class="hero-foot">
       <p class="lead">Node.js, NestJS and TypeScript on the server, Angular and React on the front. Open to full-time roles and freelance projects.</p>
       <div class="btns">
@@ -53,28 +56,24 @@
       </div>
     </div>
   </div>
-  <div class="seal" aria-hidden="true"><span>Open to work<br>&amp; freelance</span></div>
-  <div class="cue" aria-hidden="true"><i></i></div>
 </section>
 
 <section id="about" class="sec">
   <div class="wrap">
     <div class="head fade">
-      <p class="eyebrow"><span class="sq"></span>01 — About</p>
+      <p class="eyebrow"><span class="num">01</span>About</p>
       <h2>I like the parts <em>users never see.</em></h2>
     </div>
-    <div class="about fade">
-      <figure class="photo"><img id="profile-photo" alt="Ehab Abdel Mawla" width="320" height="320"></figure>
-      <div class="about-text">
+    <div class="about-grid fade">
+      <figure class="card photo"><img id="profile-photo" alt="Ehab Abdel Mawla" width="320" height="400"></figure>
+      <div class="card bio">
         <p>I'm Ehab, a full-stack developer in Alexandria, Egypt, with a Computer Science degree from Alexandria University. I build web apps end to end: the screens people use, and the server and data behind them.</p>
         <p>Most of what I do is the part you never see: logins and permissions, the API the screens talk to, the data underneath. That's where products break in real use, so I'd rather spend an extra day there than ship something that has to be fixed twice.</p>
         <p>I've worked on multi-platform products with real-time voice and video, admin panels and APIs for clients, and desktop apps for restaurant and retail management. Along the way I've deployed management systems for more than 100 clients.</p>
         <p>I care about clean code and automation, and I like work that people use every day.</p>
-        <div class="duo">
-          <div class="tile"><b>Hiring?</b><span>Full-stack or backend role. Remote or Alexandria.</span></div>
-          <div class="tile"><b>Need something built?</b><span>Web apps, APIs, dashboards, integrations. Message me on WhatsApp.</span></div>
-        </div>
       </div>
+      <div class="card tile"><b>Hiring?</b><span>Full-stack or backend role. Remote or Alexandria.</span></div>
+      <div class="card tile"><b>Need something built?</b><span>Web apps, APIs, dashboards, integrations. Message me on WhatsApp.</span></div>
     </div>
   </div>
 </section>
@@ -82,11 +81,11 @@
 <section id="skills" class="sec">
   <div class="wrap">
     <div class="head fade">
-      <p class="eyebrow"><span class="sq"></span>02 — Skills</p>
+      <p class="eyebrow"><span class="num">02</span>Skills</p>
       <h2>What I <em>work with.</em></h2>
     </div>
     <div class="skill-groups fade">
-      <article class="skill-card">
+      <article class="card skill-card s-3">
         <div class="sk-head">
           <span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
           <h3>Backend</h3>
@@ -105,7 +104,7 @@
           <li class="chip">Kafka</li>
         </ul>
       </article>
-      <article class="skill-card">
+      <article class="card skill-card s-3">
         <div class="sk-head">
           <span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
           <h3>Frontend</h3>
@@ -120,7 +119,7 @@
           <li class="chip">CSS / SASS</li>
         </ul>
       </article>
-      <article class="skill-card">
+      <article class="card skill-card s-2">
         <div class="sk-head">
           <span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
           <h3>Data</h3>
@@ -134,7 +133,7 @@
           <li class="chip">Firebase</li>
         </ul>
       </article>
-      <article class="skill-card">
+      <article class="card skill-card s-2">
         <div class="sk-head">
           <span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="1"/><path d="M11 5.5h2M11 18.5h2"/></svg></span>
           <h3>Desktop &amp; Mobile</h3>
@@ -146,7 +145,7 @@
           <li class="chip">JavaFX</li>
         </ul>
       </article>
-      <article class="skill-card">
+      <article class="card skill-card s-2">
         <div class="sk-head">
           <span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
           <h3>Tools</h3>
@@ -167,97 +166,90 @@
 <section id="experience" class="sec">
   <div class="wrap">
     <div class="head fade">
-      <p class="eyebrow"><span class="sq"></span>03 — Experience</p>
+      <p class="eyebrow"><span class="num">03</span>Experience</p>
       <h2>Where I've <em>worked.</em></h2>
     </div>
-    <ol class="rows fade">
-      <li>
-        <span class="when">Mar 2024 to now</span>
-        <div class="job">
-          <h3>Ultatel</h3>
-          <p class="role">Full Stack Engineer · <span class="tag">full-time</span> Alexandria, on-site</p>
-          <ul class="bullets">
-            <li>Redesigned social sign-in with a backend-for-frontend pattern, so tokens are handled on the server and never exposed to the client.</li>
-            <li>Hardened authentication and sessions across core services: token lifecycle, session revocation, access checks and third-party integrations.</li>
-            <li>Built real-time meeting features on WebRTC: ad-hoc meetings, external participants, call control and call state.</li>
-            <li>Fixed production issues across web, desktop and mobile, and took part in API security reviews.</li>
-          </ul>
+    <div class="exp-grid fade">
+      <article class="card job-card current">
+        <div class="job-top">
+          <span class="when">Mar 2024 to now</span>
+          <span class="tag live">current</span>
         </div>
-      </li>
-      <li>
-        <span class="when">Mar 2019 to Dec 2025</span>
-        <div class="job">
-          <h3>Code Clinic</h3>
-          <p class="role">Software Engineer (Founding Team) · <span class="tag">part-time</span> self-employed</p>
-          <ul class="bullets">
-            <li>Built and maintained four desktop and web apps with JavaFX, Node.js and Express, PostgreSQL and SQLite.</li>
-            <li>Led the two biggest: a restaurant and PlayStation-café management system, and a sunglasses shop management system.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <span class="when">May 2025 to Aug 2025</span>
-        <div class="job">
-          <h3>Al Mal Newspaper</h3>
-          <p class="role">Frontend Web Developer · <span class="tag">freelance</span> remote</p>
-          <ul class="bullets">
-            <li>Fixed and optimized bugs across the app, and migrated it to a new server.</li>
-            <li>Refactored backend code to new DTO structures and improved performance.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <span class="when">May 2024 to May 2025</span>
-        <div class="job">
-          <h3>Taiseer</h3>
-          <p class="role">Frontend Web Developer · <span class="tag">freelance</span> remote</p>
-          <ul class="bullets">
-            <li>Improved the admin panel's usability and performance, and added features from client requirements.</li>
-            <li>Optimized backend APIs and front-end components for smoother data handling.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <span class="when">Apr 2023 to Mar 2024</span>
-        <div class="job">
-          <h3>Creatives &amp; Developers</h3>
-          <p class="role">Full Stack Developer · <span class="tag">full-time</span> Cairo</p>
-          <ul class="bullets">
-            <li>Built dynamic web apps and interactive games, with a focus on responsive design and performance.</li>
-            <li>Automated mailer workflows and ran email campaigns.</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
+        <h3>Ultatel</h3>
+        <p class="role">Full Stack Engineer · <span class="tag">full-time</span> Alexandria, on-site</p>
+        <ul class="bullets">
+          <li>Redesigned social sign-in with a backend-for-frontend pattern, so tokens are handled on the server and never exposed to the client.</li>
+          <li>Hardened authentication and sessions across core services: token lifecycle, session revocation, access checks and third-party integrations.</li>
+          <li>Built real-time meeting features on WebRTC: ad-hoc meetings, external participants, call control and call state.</li>
+          <li>Fixed production issues across web, desktop and mobile, and took part in API security reviews.</li>
+        </ul>
+      </article>
+      <article class="card job-card">
+        <div class="job-top"><span class="when">Mar 2019 to Dec 2025</span></div>
+        <h3>Code Clinic</h3>
+        <p class="role">Software Engineer (Founding Team) · <span class="tag">part-time</span> self-employed</p>
+        <ul class="bullets">
+          <li>Built and maintained four desktop and web apps with JavaFX, Node.js and Express, PostgreSQL and SQLite.</li>
+          <li>Led the two biggest: a restaurant and PlayStation-café management system, and a sunglasses shop management system.</li>
+        </ul>
+      </article>
+      <article class="card job-card">
+        <div class="job-top"><span class="when">May 2025 to Aug 2025</span></div>
+        <h3>Al Mal Newspaper</h3>
+        <p class="role">Frontend Web Developer · <span class="tag">freelance</span> remote</p>
+        <ul class="bullets">
+          <li>Fixed and optimized bugs across the app, and migrated it to a new server.</li>
+          <li>Refactored backend code to new DTO structures and improved performance.</li>
+        </ul>
+      </article>
+      <article class="card job-card">
+        <div class="job-top"><span class="when">May 2024 to May 2025</span></div>
+        <h3>Taiseer</h3>
+        <p class="role">Frontend Web Developer · <span class="tag">freelance</span> remote</p>
+        <ul class="bullets">
+          <li>Improved the admin panel's usability and performance, and added features from client requirements.</li>
+          <li>Optimized backend APIs and front-end components for smoother data handling.</li>
+        </ul>
+      </article>
+      <article class="card job-card">
+        <div class="job-top"><span class="when">Apr 2023 to Mar 2024</span></div>
+        <h3>Creatives &amp; Developers</h3>
+        <p class="role">Full Stack Developer · <span class="tag">full-time</span> Cairo</p>
+        <ul class="bullets">
+          <li>Built dynamic web apps and interactive games, with a focus on responsive design and performance.</li>
+          <li>Automated mailer workflows and ran email campaigns.</li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
 <section id="projects" class="sec">
   <div class="wrap wide">
     <div class="head fade">
-      <p class="eyebrow"><span class="sq"></span>04 — Work</p>
+      <p class="eyebrow"><span class="num">04</span>Work</p>
       <h2>Selected <em>work.</em></h2>
       <p class="note">Some are private client work, others have public code. <a href="https://github.com/ehabAbdelMawla" target="_blank" rel="noopener">All repos on GitHub</a>.</p>
     </div>
-    <div class="featured" id="client-grid"></div>
-    <div class="bento" id="project-grid"></div>
+    <div class="featured fade" id="client-grid"></div>
+    <div class="bento fade" id="project-grid"></div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Node.js · NestJS · TypeScript · React · Angular · PostgreSQL · MongoDB · Redis · Docker · RabbitMQ · Node.js · NestJS · TypeScript · React · Angular · PostgreSQL · MongoDB · Redis · Docker · RabbitMQ · </span><span>Node.js · NestJS · TypeScript · React · Angular · PostgreSQL · MongoDB · Redis · Docker · RabbitMQ · Node.js · NestJS · TypeScript · React · Angular · PostgreSQL · MongoDB · Redis · Docker · RabbitMQ · </span></div></div>
+<div class="stack-strip" aria-hidden="true"><div class="wrap"><span>Node.js</span><span>NestJS</span><span>TypeScript</span><span>React</span><span>Angular</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>RabbitMQ</span></div></div>
 
 <section id="contact" class="sec">
   <div class="wrap">
     <div class="head fade">
-      <p class="eyebrow"><span class="sq"></span>05 — Contact</p>
+      <p class="eyebrow"><span class="num">05</span>Contact</p>
     </div>
     <a class="giant fade wa" data-wa="Hi Ehab, I'd like to request a service." href="#contact"><span class="gt">Let's work together</span><span class="ga" aria-hidden="true">↗</span></a>
     <p class="lead fade">Hiring, or have a project? WhatsApp is the fastest way to reach me.</p>
     <ul class="links fade">
-      <li><span>WhatsApp</span><a data-wa="Hi Ehab" href="#contact">+20 128 411 3003</a></li>
-      <li><span>Email</span><a href="mailto:eabdo1474@gmail.com">eabdo1474@gmail.com</a></li>
-      <li><span>LinkedIn</span><a href="https://linkedin.com/in/ehab-abdelmawla" target="_blank" rel="noopener">linkedin.com/in/ehab-abdelmawla</a></li>
-      <li><span>GitHub</span><a href="https://github.com/ehabAbdelMawla" target="_blank" rel="noopener">github.com/ehabAbdelMawla</a></li>
+      <li class="card"><span>WhatsApp</span><a data-wa="Hi Ehab" href="#contact">+20 128 411 3003</a></li>
+      <li class="card"><span>Email</span><a href="mailto:eabdo1474@gmail.com">eabdo1474@gmail.com</a></li>
+      <li class="card"><span>LinkedIn</span><a href="https://linkedin.com/in/ehab-abdelmawla" target="_blank" rel="noopener">linkedin.com/in/ehab-abdelmawla</a></li>
+      <li class="card"><span>GitHub</span><a href="https://github.com/ehabAbdelMawla" target="_blank" rel="noopener">github.com/ehabAbdelMawla</a></li>
     </ul>
     <div class="foot fade"><span>© Ehab Abdel Mawla</span><span class="foot-links"><a href="https://linkedin.com/in/ehab-abdelmawla" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ehabAbdelMawla" target="_blank" rel="noopener">GitHub</a><a href="mailto:eabdo1474@gmail.com">Email</a></span></div>
   </div>
